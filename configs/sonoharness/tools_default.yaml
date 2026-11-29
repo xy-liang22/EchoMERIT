@@ -1,0 +1,26 @@
+# Default SonoHarness Pluggable Tool Configuration
+# Toggle tools ON/OFF, restrict model/task subsets, or mount external custom plugins
+# without touching any core agent code.
+
+enabled_tools:
+  - list_capabilities
+  - inspect_study
+  - predict_echo
+  - calculate
+  - check_guideline
+  - run_specialist
+
+tool_options:
+  predict_echo:
+    allowed_models:
+      - panecho
+      - echoprime
+  run_specialist:
+    allowed_tasks:
+      - lv_segmentation
+      - plax_landmarks
+      - direct_ef_video
+      - phase_ed_es
+
+# Optional external plugin classes (format: "module.path:ToolClassName" subclassing BaseTool)
+custom_plugins: []

@@ -1,0 +1,51 @@
+% Table III (V14 Three Side-by-Side 4-Row Mini-Tables): Zero Italic Banners, No M1/M2 Tags, No Control Ratio, No Shading on Bold Rows
+\begin{table*}[t]
+\centering
+\caption{Standalone plug-in visual calibration on EchoNet-Dynamic and EchoNet-LVH blind tests. (a)~EchoNet-Dynamic across three frozen encoders (Track~1A). (b)~Paired EchoNet-Dynamic comparison against LoRA-tuned video VLMs on EchoPrime (Track~3; pure forward time). (c)~EchoNet-LVH parasternal calipers (Track~1B, near ${\sim}0.16$\,cm/cell grid scale). Full per-encoder breakdowns, Track~2 MIMIC ($N{=}10{,}479$), and zero-shot VLMs appear in Appendix Table~\ref{tab:app_pred_extra}.}
+\label{tab:error_predictor}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\noindent
+\begin{minipage}[t]{0.32\textwidth}
+\vspace{0pt}
+\textbf{(a) EchoNet-Dynamic ($N{=}3{,}831$, pp)}\\[3pt]
+\begin{tabularx}{\linewidth}{lCCC}
+\toprule
+Model & MAE$\downarrow$ & $\Delta$MAE$\uparrow$ & Harm$\downarrow$ \\
+\midrule
+Raw tools & 5.175 & --- & --- \\
+Scalar-MLP & 4.677 & +0.498 & 44.1\% \\
+3D-Shuf & 4.695 & +0.480 & 43.9\% \\
+\textbf{3D-Attr (Ours)} & \textbf{4.370} & \textbf{\textcolor{gainc}{+0.805}} & \textbf{39.8\%} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.345\textwidth}
+\vspace{0pt}
+\textbf{(b) Paired VLM Test ($N{=}120$, pp)}\\[3pt]
+\begin{tabularx}{\linewidth}{lCCC}
+\toprule
+Model & MAE$\downarrow$ & $\Delta$MAE$\uparrow$ & Time \\
+\midrule
+Raw EchoPrime & 5.744 & --- & --- \\
+LoRA-VLMs (3$\times$) & 5.39--5.40 & +0.34--0.36 & 2.8--3.7\,s \\
+3D-Shuf & 4.670 & +1.073 & 15\,ms \\
+\textbf{3D-Attr (Ours)} & \textbf{3.880} & \textbf{\textcolor{gainc}{+1.864}} & \textbf{15\,ms} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+\vspace{0pt}
+\textbf{(c) EchoNet-LVH ($N{=}1{,}357$, cm)}\\[3pt]
+\begin{tabularx}{\linewidth}{lCCC}
+\toprule
+Model & MAE$\downarrow$ & $\Delta$MAE$\uparrow$ & Harm$\downarrow$ \\
+\midrule
+Raw tools & 0.244 & --- & --- \\
+\textbf{Scalar-MLP} & \textbf{0.219} & \textbf{+0.024} & \textbf{44.0\%} \\
+2D-Attr & 0.221 & +0.023 & 44.2\% \\
+3D-Attr (Ours) & 0.221 & +0.023 & 44.7\% \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table*}

@@ -1,0 +1,46 @@
+### SonoHarness v5b — Clean VERGE-OOF SFT + 128 Concise Style-Matched DeepSeek+VERGE Study Traces (+ Clean Text Traces)
+### Built strictly on clean v2 datasets + memory_oof_5fold_pat_v4 (0 SV leak) + VERGE OOF + df28243 Harness
+
+### model
+model_name_or_path: /data/echomerit/models/pretrained/qwen3-8b
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+
+### dataset
+dataset: sonoharness_sft_image_text
+dataset_dir: /data/echomerit/processed/a2/sft/export
+template: qwen3
+enable_thinking: false
+cutoff_len: 6144
+overwrite_cache: false
+preprocessing_num_workers: 4
+mask_history: false
+train_on_prompt: false
+
+### output
+output_dir: /data/echomerit/models/finetuned/teacher
+logging_steps: 5
+save_steps: 60
+plot_loss: false
+overwrite_output_dir: false
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 3.0e-5
+num_train_epochs: 1.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.08
+weight_decay: 0.01
+bf16: true
+gradient_checkpointing: true
+optim: adamw_torch_fused
+seed: 42

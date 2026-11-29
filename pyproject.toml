@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echomerit"
+version = "0.1.0"
+description = "Memory, attribution-conditioned tool correction, and deterministic verification for echocardiography agents"
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+authors = [
+  {name = "Xinyue Liang"}, {name = "Yue Zhou"},
+  {name = "Dianye Huang"}, {name = "Zhongliang Jiang"}
+]
+dependencies = ["PyYAML>=6.0", "numpy>=1.26,<3"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.optional-dependencies]
+vision = [
+  "torch>=2.6", "torchvision>=0.21", "scipy>=1.11",
+  "scikit-learn>=1.4", "pandas>=2.0", "opencv-python-headless>=4.10",
+  "pydicom>=3.0", "pylibjpeg>=2.0", "pylibjpeg-libjpeg>=2.2",
+  "Pillow>=10", "matplotlib>=3.8", "timm>=1.0"
+]
+planner = ["transformers>=4.57,<5", "peft>=0.18,<1", "accelerate>=1.0", "safetensors>=0.5"]
+dev = ["pytest>=8", "build>=1.2"]
+
+[project.urls]
+Repository = "https://github.com/xy-liang22/EchoMERIT"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sonoharness*", "verge*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests/release"]
+pythonpath = ["src"]

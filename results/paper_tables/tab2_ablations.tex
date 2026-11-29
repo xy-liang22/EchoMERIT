@@ -1,0 +1,45 @@
+% Table II (V14 Ultra-Clean Side-by-Side tabularx): Compact 6-Row Ablation + Clean 2-Col Regime Table, Zero Italic Sub-headers
+\begin{table*}[t]
+\centering
+\caption{Core module ablation and online visual calibration regimes (Concept-Grounded Strict Acc \%). (a)~Stepwise component progression on Qwen3-8B Study blind test ($N{=}242$; $210$ answerable, $32$ unsupported $U_*$). (b)~Plug-in visual calibration comparing output-only scalar MLP (\emph{+Scalar}) against attribution-conditioned 2D \emph{ZeroRGB-Attr} (\emph{+Attr}).}
+\label{tab:ablations}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\textbf{(a) Module ablation on Qwen3-8B (Study test, $N{=}242$)}\\[3pt]
+\begin{tabularx}{\linewidth}{lCCCC}
+\toprule
+Configuration & Strict & Answerable & Refusal & Inv $\downarrow$ \\
+\midrule
+Qwen3-8B & 56.61 & 54.76 & 68.8\% & 0.56 \\
+\quad $+$ Harness & 60.74 & 54.76 & \textbf{100\%} & 0.61 \\
+\quad $+$ Memory & 67.36 & 63.81 & 90.6\% & 0.16 \\
+\rowcolor{oursrow}\quad $+$ Memory $+$ Harness & 68.60 & 63.81 & \textbf{100\%} & 0.14 \\
+\quad $+$ SFT & \textbf{70.66} & \textbf{66.19} & \textbf{100\%} & 0.02 \\
+\quad $+$ RL & 70.25 & 65.71 & \textbf{100\%} & \textbf{0.01} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\textbf{(b) Online visual calibration regimes (Strict Acc \%)}\\[3pt]
+\begin{tabularx}{\linewidth}{llCCC}
+\toprule
+Split & Model & None & +Scalar & +Attr \\
+\midrule
+Study Val & DeepSeek & 67.14 & --- & \textbf{75.24}\,\gain{+8.1} \\
+Study Val & Qwen3.8 & 68.10 & --- & \textbf{75.24}\,\gain{+7.1} \\
+Study Val & 8B RL & 67.62 & 69.52 & \textbf{73.33}\,\gain{+5.7} \\
+\midrule
+SV Test & 8B RL & 59.29 & \textbf{67.14} & 65.71\,\gain{+6.4} \\
+SV Test & Qwen3.8 & 69.29 & --- & \textbf{72.86}\,\gain{+3.6} \\
+Study Test & 8B SFT / RL & 70.66 / 69.83 & \textbf{71.49 / 71.07} & 70.66 / 70.25 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\vspace{3pt}
+\noindent\parbox{\textwidth}{\scriptsize Panel~(a): \emph{Answerable} denotes Strict Acc on the $210$ answerable items; $+$SFT and $+$RL keep memory and harness, and $+$RL is the final model of Table~\ref{tab:main_results}; memory sub-layer isolation (Priors vs.\ Playbooks) and same-backbone LLM-Verifier controls appear in Appendix Table~\ref{tab:app_overnight_extra}. Panel~(b): \emph{+Scalar} uses an output-only MLP; \emph{+Attr} adds attribution maps (green: $\Delta$ vs.\ \emph{None}; Study Val $N{=}210$, SV Test $N{=}140$, Study Test $N{=}242$).}
+\end{table*}

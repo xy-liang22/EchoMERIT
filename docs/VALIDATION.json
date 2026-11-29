@@ -1,0 +1,118 @@
+{
+  "schema_version": "echomerit.release_validation.v1",
+  "python_version": "3.12.15",
+  "source_only_release": true,
+  "original_source_files_hash_verified": 88,
+  "original_source_files_changed_by_preparation": 0,
+  "checks": {
+    "release_regressions": {
+      "passed": 7,
+      "failed": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -B -m pytest tests/release -q -p no:cacheprovider"
+    },
+    "retained_agent_cpu_regressions": {
+      "passed": true,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B tests/sonoharness/test_sonoharness.py",
+      "note": "One unittest wrapper invokes retained focused checks. Optional torch-only branches were unavailable locally."
+    },
+    "synthetic_lavi": {
+      "strict_correct": true,
+      "tool_calls": 5,
+      "expected_lavi_ml_m2": 45.0
+    },
+    "synthetic_local_api": {
+      "passed": true,
+      "requests": 2,
+      "gt_guard_probes": "all passed"
+    },
+    "paper_grpo_launcher_shell_syntax": {
+      "passed": true
+    },
+    "cli_entrypoints": [
+      {
+        "command": "python scripts/sonoharness/run_agent.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/run_agent.py run --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/build_sonoechobench.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/build_single_video_bench.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/build_spatial_bench.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/build_text_reasoning_bench.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/build_sft_dataset.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/train_grpo.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/export_verge_caches.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/export_paper_stats.py --help",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/sonoharness/audit_correction_impact.py --help",
+        "exit_code": 0
+      }
+    ],
+    "wheel_build": {
+      "passed": true,
+      "artifact": "echomerit-0.1.0-py3-none-any.whl"
+    },
+    "wheel_isolated_import": {
+      "passed": true,
+      "note": "Installed without dependencies into a temporary directory; imported both packages from outside the checkout."
+    },
+    "source_privacy_and_links": {
+      "ok": true,
+      "counts": {
+        "files": 111,
+        "python_files": 83,
+        "markdown_links": 10
+      },
+      "errors": []
+    },
+    "git_source_visibility": {
+      "passed": true,
+      "note": "No source/config/example files are hidden by gitignore; verified with git check-ignore --no-index."
+    }
+  },
+  "not_run": [
+    "CUDA inference, model-weight parity, and full neural training regression suites: no local PyTorch/checkpoints available.",
+    "Clinical dataset regeneration and evaluation: restricted frozen assets intentionally not copied."
+  ],
+  "release_decisions_pending": [
+    "Author-approved top-level code license.",
+    "Approved trained checkpoint download/model-card locations, or a code-only distribution decision.",
+    "Authorized access route for frozen split/runtime assets.",
+    "Public manuscript link/identifier when available."
+  ],
+  "prepublication_check": {
+    "date": "2026-11-29",
+    "publication_requested_by_owner": true,
+    "source_only": true,
+    "release_check": "passed",
+    "release_regressions_passed": 7,
+    "retained_agent_cpu_regressions": "passed",
+    "note": "Remote publication outcome is recorded in Git history; this record describes checks completed before committing."
+  }
+}

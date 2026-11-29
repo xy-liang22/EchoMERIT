@@ -1,0 +1,31 @@
+% Table I (V14 Ultra-Clean Continuous-Tint tabularx): Zero Italic Sub-headers, Clean + Ours Hierarchy
+\begin{table*}[t]
+\centering
+\caption{Main blind-test comparison on internal \bench{} (Study $N{=}242$, Single-Video $N{=}140$, Spatial $N{=}45$, Text $N{=}500$; zero missing predictions). Top block: tool-free direct video VLMs ($^\dagger$Answer Acc \%; Strict $\le 7.1\%$). Bottom block: tool-augmented base agents sharing identical frozen encoders (Concept-Grounded Strict Acc \%), followed by plug-and-play \sysname{} ($+$ Ours) and post-trained local $8\text{B}$ ($+$ Ours, trained); green parentheses show changes over each base agent.}
+\label{tab:main_results}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{lCCCCCC}
+\toprule
+Method & Study & Single-Video & Spatial & Text & Study Refusal & Study Inv $\downarrow$ \\
+\midrule
+MedGemma-1.5-4B$^\dagger$~\cite{sellergren2026medgemma15} & 31.40 & 35.71 & 15.56 & --- & 0.0\% (0/32) & --- \\
+LLaVA-Video-7B$^\dagger$~\cite{zhang2024llavavideo} & 30.17 & 30.71 & 6.67 & --- & 0.0\% (0/32) & --- \\
+Qwen3-VL-8B$^\dagger$~\cite{bai2025qwen3vl} & 17.77 & 21.43 & 0.00 & --- & 28.1\% (9/32) & --- \\
+Qwen3-VL-32B-FP8$^\dagger$~\cite{bai2025qwen3vl} & 21.07 & 22.86 & 8.89 & --- & 3.1\% (1/32) & --- \\
+\midrule
+Qwen3-8B & 56.61 & 52.14 & \textbf{82.22} & 73.00 & 68.8\% (22/32) & 0.56 \\
+\rowcolor{oursrow}\quad $+$ Ours & 68.60\,\gain{+12.0} & 67.86\,\gain{+15.7} & \textbf{82.22} & 91.40\,\gain{+18.4} & \textbf{100\%} (32/32) & 0.13 \\
+\rowcolor{oursrow}\quad $+$ Ours (trained)$^\ddagger$ & 70.25\,\gain{+13.6} & 65.71\,\gain{+13.6} & \textbf{82.22} & 92.20\,\gain{+19.2} & \textbf{100\%} (32/32) & \textbf{0.01} \\
+\midrule
+DeepSeek-V4.1-Flash & 64.05 & --- & --- & --- & \textbf{100\%} (32/32) & 0.13 \\
+\rowcolor{oursrow}\quad $+$ Ours & 69.83\,\gain{+5.8} & --- & --- & --- & \textbf{100\%} (32/32) & 0.09 \\
+\midrule
+Qwen3.8-Flash & 63.64 & 60.71 & \textbf{82.22} & 99.00 & \textbf{100\%} (32/32) & 0.16 \\
+\rowcolor{oursrow}\quad $+$ Ours & \textbf{70.66}\,\gain{+7.0} & \textbf{72.86}\,\gain{+12.2} & \textbf{82.22} & \textbf{99.20}\,\gain{+0.2} & \textbf{100\%} (32/32) & 0.11 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\noindent\parbox{\textwidth}{\scriptsize Bold: best per column. $^\dagger$Direct VLMs ($\le 8$ frames) lack $[e_X]$ handles and pixel tools (16-frame + coverage-prompt checks in Appendix Table~\ref{tab:app_overnight_extra}(c)). $^\ddagger$Fixed selected $8\text{B}$ operating point (zero Text-scope training trajectories); alternative SFT+Scalar operating point reaches $71.49\%$ Study Strict ($0.02$ Inv; Table~\ref{tab:ablations}(b)). Full CIs and external MIMICEchoQA audit appear in Appendix Tables~\ref{tab:app_full_blind}--\ref{tab:app_text_spatial_blind} and~\ref{tab:app_mimicechoqa}.}
+\end{table*}

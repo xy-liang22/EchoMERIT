@@ -1,0 +1,77 @@
+{
+  "schema_version": "echomerit.manuscript_aggregate.v1",
+  "source": "paper_tables/tab1_main_results.tex",
+  "metric": "concept_grounded_strict_accuracy_percent",
+  "sample_counts": {
+    "study": 242,
+    "single_video": 140,
+    "spatial": 45,
+    "text": 500
+  },
+  "rows": [
+    {
+      "planner": "Qwen3-8B",
+      "configuration": "base_tools",
+      "study": 56.61,
+      "single_video": 52.14,
+      "spatial": 82.22,
+      "text": 73.0,
+      "study_invalid_calls_per_query": 0.56
+    },
+    {
+      "planner": "Qwen3-8B",
+      "configuration": "echomerit_zero_shot",
+      "study": 68.6,
+      "single_video": 67.86,
+      "spatial": 82.22,
+      "text": 91.4,
+      "study_invalid_calls_per_query": 0.13
+    },
+    {
+      "planner": "Qwen3-8B",
+      "configuration": "echomerit_rl_f7_upd20",
+      "study": 70.25,
+      "single_video": 65.71,
+      "spatial": 82.22,
+      "text": 92.2,
+      "study_invalid_calls_per_query": 0.01
+    },
+    {
+      "planner": "DeepSeek-V4.1-Flash",
+      "configuration": "base_tools",
+      "study": 64.05,
+      "single_video": null,
+      "spatial": null,
+      "text": null,
+      "study_invalid_calls_per_query": 0.13
+    },
+    {
+      "planner": "DeepSeek-V4.1-Flash",
+      "configuration": "echomerit_zero_shot",
+      "study": 69.83,
+      "single_video": null,
+      "spatial": null,
+      "text": null,
+      "study_invalid_calls_per_query": 0.09
+    },
+    {
+      "planner": "Qwen3.8-Flash",
+      "configuration": "base_tools",
+      "study": 63.64,
+      "single_video": 60.71,
+      "spatial": 82.22,
+      "text": 99.0,
+      "study_invalid_calls_per_query": 0.16
+    },
+    {
+      "planner": "Qwen3.8-Flash",
+      "configuration": "echomerit_zero_shot",
+      "study": 70.66,
+      "single_video": 72.86,
+      "spatial": 82.22,
+      "text": 99.2,
+      "study_invalid_calls_per_query": 0.11
+    }
+  ],
+  "note": "Aggregate reporting snapshot; not a replacement for restricted per-case evaluation artifacts."
+}

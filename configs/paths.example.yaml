@@ -1,0 +1,24 @@
+# Copy to configs/paths.yaml and replace every /data/echomerit path.
+# Keep medical data, weights, generated caches, and run artifacts OUTSIDE this checkout.
+data_root: /data/echomerit
+datasets:
+  mimic_iv_echo: /data/echomerit/raw/mimic-iv-echo/1.0.1
+  mimic_echoqa: /data/echomerit/raw/mimic-iv-ext-echoqa/MIMICEchoQA.json
+  echonet_dynamic: /data/echomerit/raw/echonet-dynamic
+  echonet_lvh: /data/echomerit/raw/echonet-lvh
+processed_root: /data/echomerit/processed
+pretrained_root: /data/echomerit/models/pretrained
+finetuned_root: /data/echomerit/models/finetuned
+results_root: /data/echomerit/results
+cache_root: /data/echomerit/cache
+models:
+  text_audit_model: /data/echomerit/models/pretrained/qwen3-8b
+# Attr-Corr uses the same config. These paths preserve original cache provenance.
+runtime_relative: a2/runtime_assets/a2_live_v4_fullkg_context
+dataset_relative: a2/datasets/sonoechobench_v1
+split_relative: a2/splits/patient_split_v2/patients.json
+vlm_models:
+  qwen3_vl_8b: /data/echomerit/models/pretrained/vlm/Qwen3-VL-8B-Instruct
+  qwen3_vl_32b_fp8: /data/echomerit/models/pretrained/vlm/Qwen3-VL-32B-Instruct-FP8
+  medgemma_4b: /data/echomerit/models/pretrained/vlm/medgemma-1.5-4b-it
+  llava_video_7b: /data/echomerit/models/pretrained/vlm/LLaVA-Video-7B-Qwen2

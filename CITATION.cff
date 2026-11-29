@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the EchoMERIT manuscript and the original resources used in your experiments."
+type: software
+title: "EchoMERIT: Unifying Clinical Experience, Tool Correction, and Deterministic Verification for Echocardiography Agents"
+authors:
+  - family-names: Liang
+    given-names: Xinyue
+  - family-names: Zhou
+    given-names: Yue
+  - family-names: Huang
+    given-names: Dianye
+  - family-names: Jiang
+    given-names: Zhongliang
+repository-code: "https://github.com/xy-liang22/EchoMERIT"
+url: "https://github.com/xy-liang22/EchoMERIT"
+version: 0.1.0

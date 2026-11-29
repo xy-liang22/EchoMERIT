@@ -1,0 +1,27 @@
+% Appendix Table (V13 Moved to Appendix with B2.1 Completed Text Val Cells): Post-Training Recipe Comparison
+\begin{table*}[!t]
+\centering
+\caption{Post-training recipe comparison on locked validation splits (Study Val $N{=}210$, Text Val $N{=}250$; all using \emph{Attr-Corr}, zero missing predictions; visual summary in main Fig.~\ref{fig:main_ablations}(b)). Stage~2 recipes differ in initialization, reward, group/KL settings, and curriculum/replay; strictly controlled 3-seed $\text{PAW}=0$ swaps appear in Table~\ref{tab:app_overnight_extra}(d).}
+\label{tab:posttrain}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{threeparttable}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccl@{}}
+\toprule
+Training Recipe & Init. & Study Val (Ans/Strict) & Text Val (\%) & Inv $\downarrow$ & $\Delta$ vs.\ Init.\ / Key Comparison \\
+\midrule
+\rowcolor{sectbg}\multicolumn{6}{@{}l}{\textit{Stage 1: Patient-OOF SFT (1 epoch; no external LLM teacher distillation except +Teacher-SFT)}} \\
+Zero-Shot + Attr-Corr & Base & 68.10 / 67.14 & 90.00 & 0.11 & Reference without post-training \\
+Joint-SFT (Image + Text, no teacher) & Base & 71.43 & 90.40 & 0.01 & $+4.29$\,pp vs.\ ZS; ${\sim}11\times$ lower Inv \\
++Teacher-SFT (+168 DeepSeek traj.) & Base & 70.95 & 90.40 & 0.03 & $+3.81$\,pp vs.\ ZS ($p{=}1.00$ vs.\ Joint) \\
+\rowcolor{oursrow}\textbf{OOF-SFT (Img-only, no teacher)} & Base & \textbf{72.86} & \textbf{90.40} & \textbf{0.02} & $+5.71$\,pp vs.\ ZS ($p{=}0.0005$) \\
+\midrule
+\rowcolor{sectbg}\multicolumn{6}{@{}l}{\textit{Stage 2: Multi-Turn RL (single-run recipe comparison; Text Val completed with zero missing predictions)}} \\
+Outcome-RL (sparse 0/1 reward) & Joint-SFT & 70.48 / 70.00 & 89.60 & 0.21 & $-1.43$\,pp vs.\ init; Inv $0.01\!\rightarrow\!0.21$ (${\sim}21\times$) \\
+PAW$>$0-RL (harness reward, no guard) & OOF-SFT & 70.95 & 90.00 & 0.00 & $-1.90$\,pp vs.\ init \\
+MixOnly-RL (mixed-group-only) & OOF-SFT & 71.90 & \textbf{95.20} & 0.07 & $-0.95$\,pp Study Val vs.\ init \\
+\rowcolor{bestrow}\textbf{EchoMERIT-RL (PAW$=$0 + cross-check)} & OOF-SFT & \textbf{73.33} & 90.40 & \textbf{0.01} & $+0.48$\,pp vs.\ init ($+6.19$\,pp vs.\ ZS, $p{=}0.0002$) \\
+\bottomrule
+\end{tabular*}
+\end{threeparttable}
+\end{table*}

@@ -1,0 +1,13 @@
+{
+  "base_url": "http://localhost:8000/v1",
+  "approved_base_urls": [
+    "http://localhost:8000/v1"
+  ],
+  "model": "your-self-hosted-model-id",
+  "api_key_env": "ECHOMERIT_API_KEY",
+  "auth_mode": "bearer",
+  "max_tokens": 1024,
+  "timeout_seconds": 180,
+  "clinical_data_allowed": false,
+  "backend_name": "self_hosted"
+}
